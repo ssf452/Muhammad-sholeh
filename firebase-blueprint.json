@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "Details of the Mahawira batch members",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the member" },
+        "nim": { "type": "string", "description": "Student ID number" },
+        "role": { "type": "string", "description": "Role in the batch" },
+        "photoUrl": { "type": "string", "description": "Base64 or URL photo" },
+        "whatsapp": { "type": "string", "description": "WhatsApp number" },
+        "origin": { "type": "string", "description": "Home town/origin" },
+        "instagram": { "type": "string", "description": "Instagram handle" },
+        "jacketSize": { "type": "string", "description": "Jacket/Almamater size" },
+        "khidmahDuty": { "type": "string", "description": "Role in the pesantren" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "seatNumber": { "type": "string", "description": "Graduation seat number" }
+      },
+      "required": ["name", "nim", "whatsapp", "status", "origin", "jacketSize"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Assignments for batch members",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "assigneeId": { "type": "string" },
+        "assigneeName": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["pending", "ongoing", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "priority", "status"]
+    },
+    "Finance": {
+      "title": "Finance Record",
+      "description": "Financial transactions (dues, expenses)",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "description": "ID of the member (for dues)" },
+        "amount": { "type": "number", "description": "Amount in IDR" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "description": "Category (e.g., Dues, Events, Log)" },
+        "description": { "type": "string", "description": "Purpose of the transaction" },
+        "date": { "type": "string", "format": "date-time" },
+        "verified": { "type": "boolean", "description": "Whether the transaction is verified by admin" },
+        "receiptUrl": { "type": "string", "description": "Optional receipt image" }
+      },
+      "required": ["amount", "type", "category", "date"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Batch activities and documentation",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the activity" },
+        "description": { "type": "string", "description": "Description of the event" },
+        "date": { "type": "string", "format": "date-time" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "List of photo URLs" }
+      },
+      "required": ["title", "date"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": "Member",
+      "description": "Batch members storage"
+    },
+    "/finances/{financeId}": {
+      "schema": "Finance",
+      "description": "Financial records storage"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Activity documentation storage"
+    }
+  }
+}
